@@ -30,7 +30,8 @@ The full guide is
 
 **Moving a portal that already runs?** Do not create a Blueprint: a new
 service gets a new, empty disk, and your submissions stay on the old one.
-Change the existing service's start command to the one in `render.yaml`,
+Change the existing service's start command to the one in `render.yaml`
+(keep any gunicorn flags it already has, such as `--timeout`),
 then its repository to this one, and keep its disk and environment
 variables.
 

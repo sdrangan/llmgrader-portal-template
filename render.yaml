@@ -15,8 +15,10 @@ services:
     # paid one.  Python comes from .python-version.
     buildCommand: pip install -r requirements.txt
     # One sync worker: grading runs one job at a time per instance, and a
-    # service with a disk runs exactly one instance.
-    startCommand: gunicorn "llmgrader.app:create_app()"
+    # service with a disk runs exactly one instance.  --timeout 120 keeps a
+    # slow request (a large package upload) from having its worker killed at
+    # gunicorn's default of 30 seconds.
+    startCommand: gunicorn --timeout 120 "llmgrader.app:create_app()"
     disk:
       name: grader-data
       mountPath: /var/data          # the database, every course and its uploads live here
