@@ -1,0 +1,4 @@
+# The LLM Grader version this portal runs.  To upgrade, change the tag and
+# read the "Upgrading" notes in LLM Grader's CHANGELOG.md for every version
+# between the old tag and the new one.
+llmgrader[serve] @ git+https://github.com/sdrangan/llmgrader@v0.2.0

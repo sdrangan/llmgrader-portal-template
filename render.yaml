@@ -1,0 +1,37 @@
+# Render Blueprint for a NEW LLM Grader portal.
+#   Render dashboard -> New -> Blueprint -> pick this repository.
+# Checked against https://render.com/docs/blueprint-spec (December 2026).
+#
+# Do not use this file to move an existing portal.  A Blueprint creates a new
+# service with a new, empty disk, and a Blueprint whose service `name` matches
+# an existing service applies these settings to that service.  To move a
+# running portal to this repo, change its repository in the service settings
+# instead: see migrate-from-fork in the deploy guide.
+services:
+  - type: web
+    name: llmgrader-portal          # rename to your portal's name before the first deploy
+    runtime: python
+    # A disk needs a paid instance; with no `plan` Render picks its smallest
+    # paid one.  Python comes from .python-version.
+    buildCommand: pip install -r requirements.txt
+    # One sync worker: grading runs one job at a time per instance, and a
+    # service with a disk runs exactly one instance.
+    startCommand: gunicorn "llmgrader.app:create_app()"
+    disk:
+      name: grader-data
+      mountPath: /var/data          # the database, every course and its uploads live here
+      sizeGB: 1                     # can grow later, never shrink
+    envVars:
+      - key: LLMGRADER_STORAGE_PATH
+        value: /var/data/
+      - key: LLMGRADER_SECRET_KEY
+        generateValue: true
+      # Entered in the dashboard when the Blueprint is created; never committed.
+      - key: LLMGRADER_GOOGLE_CLIENT_ID
+        sync: false
+      - key: LLMGRADER_GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: LLMGRADER_GOOGLE_REDIRECT_URI
+        sync: false                 # https://<your-service>.onrender.com/auth/callback
+      - key: LLMGRADER_INITIAL_ADMIN_EMAIL
+        sync: false

@@ -1,0 +1,16 @@
+# This repo holds deployment settings only.  Never commit:
+.env
+*.env
+*.db
+*.db-*
+*.sqlite*
+*.zip
+*.pem
+*.key
+backups/
+storage/
+local_data/
+scratch/
+.venv/
+venv/
+__pycache__/
