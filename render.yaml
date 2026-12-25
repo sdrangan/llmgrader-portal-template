@@ -2,11 +2,10 @@
 #   Render dashboard -> New -> Blueprint -> pick this repository.
 # Checked against https://render.com/docs/blueprint-spec (December 2026).
 #
-# Do not use this file to move an existing portal.  A Blueprint creates a new
-# service with a new, empty disk, and a Blueprint whose service `name` matches
-# an existing service applies these settings to that service.  To move a
-# running portal to this repo, change its repository in the service settings
-# instead: see migrate-from-fork in the deploy guide.
+# Use it once, to create the portal.  Never create a Blueprint for a portal
+# that already runs: a Blueprint creates a new service with a new, empty disk.
+# And a Blueprint whose service `name` matches an existing service applies
+# these settings to that service.
 services:
   - type: web
     name: llmgrader-portal          # rename to your portal's name before the first deploy

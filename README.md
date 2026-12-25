@@ -28,12 +28,13 @@ Create your own copy with **Use this template** (keep it private), not a fork.
 The full guide is
 [Deploying on Render](https://github.com/sdrangan/llmgrader/blob/main/docs/admin/deploy/render.md).
 
-**Moving a portal that already runs?** Do not create a Blueprint: a new
+**Already running a portal?** Never create a Blueprint for it: a new
 service gets a new, empty disk, and your submissions stay on the old one.
-Change the existing service's start command to the one in `render.yaml`
-(keep any gunicorn flags it already has, such as `--timeout`),
-then its repository to this one, and keep its disk and environment
-variables.
+Change the existing service's settings instead, and upgrade it as below.
+
+Try your course locally before you deploy anything: see
+[Setting Up with an Agent](https://github.com/sdrangan/llmgrader/blob/main/docs/admin/agent/start.md),
+step 4.
 
 ## Optional environment variables
 
@@ -46,7 +47,6 @@ feature. A declared but empty variable looks configured and is not.
 | `LLMGRADER_MCP_ENABLED` | `1` serves the students' course MCP at `/mcp` | [mcp/deploy.md](https://github.com/sdrangan/llmgrader/blob/main/docs/admin/mcp/deploy.md) |
 | `LLMGRADER_MCP_TOKEN` | a token every course MCP request must carry | [mcp/deploy.md](https://github.com/sdrangan/llmgrader/blob/main/docs/admin/mcp/deploy.md) |
 | `LLMGRADER_MCP_CODE` | serving a public code repo through the course MCP | [mcp/sources.md](https://github.com/sdrangan/llmgrader/blob/main/docs/admin/mcp/sources.md) |
-| `LLMGRADER_MIGRATE_COURSE_ID` | naming the course on the first boot after upgrading a pre-0.2 portal | [render.md](https://github.com/sdrangan/llmgrader/blob/main/docs/admin/deploy/render.md) |
 
 ## Upgrade
 
@@ -57,4 +57,6 @@ feature. A declared but empty variable looks configured and is not.
 3. Change the tag in `requirements.txt` in a pull request and merge it.
    Render redeploys on the merge.
 
-To roll back, revert that pull request.
+To roll back, revert that pull request. The details, including how to back
+up the database, are in
+[Upgrading a Portal](https://github.com/sdrangan/llmgrader/blob/main/docs/admin/deploy/upgrade.md).
